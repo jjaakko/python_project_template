@@ -1,0 +1,24 @@
+# https://taskfile.dev
+
+version: "3"
+
+vars:
+  RUFF_VERSION: 0.11.4
+
+tasks:
+  format:
+    desc: formatting with ruff
+    dir: '{{ "{{" }} .USER_WORKING_DIR {{ "}}" }}'
+    cmds:
+      - uvx ruff format --verbose
+
+  lint:
+    desc: linting with ruff
+    dir: '{{ "{{" }} .USER_WORKING_DIR {{ "}}" }}'
+    cmds:
+      - uvx ruff@{{ "{{" }} .RUFF_VERSION {{ "}}" }} check --fix --verbose
+
+  test:
+    desc: run tests
+    cmds:
+      - docker exec {{ cookiecutter.project_slug }}-app uv run pytest tests --verbose

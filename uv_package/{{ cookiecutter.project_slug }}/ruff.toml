@@ -1,0 +1,26 @@
+# Same as Black.
+line-length = 88
+indent-width = 4
+
+# Assume Python {{ cookiecutter.python_version }}
+target-version = "py{{ cookiecutter.python_version.replace('.', '') }}"
+
+[lint]
+# Rules:
+# pycodestyle (`E`, `W`)
+# Pyflakes (`F`),
+# - https://docs.astral.sh/ruff/rules/#pyflakes-f
+# pyupgrade (`UP`)
+# McCabe complexity (`C901`)
+# isort (`I`)
+select = ["E", "F", "W", "C901", "I", "UP"]
+ignore = ["E501"]
+
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+[format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
