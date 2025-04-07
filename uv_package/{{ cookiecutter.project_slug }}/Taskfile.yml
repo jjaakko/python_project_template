@@ -10,13 +10,18 @@ tasks:
     desc: formatting with ruff
     dir: '{{ "{{" }} .USER_WORKING_DIR {{ "}}" }}'
     cmds:
-      - uvx ruff format --verbose
+      - uv run ruff format --verbose
 
   lint:
     desc: linting with ruff
     dir: '{{ "{{" }} .USER_WORKING_DIR {{ "}}" }}'
     cmds:
-      - uvx ruff@{{ "{{" }} .RUFF_VERSION {{ "}}" }} check --fix --verbose
+      - uv run ruff check --fix --verbose
+
+  start:
+    desc: start containers
+    cmds:
+      - docker compose up --watch
 
   test:
     desc: run tests

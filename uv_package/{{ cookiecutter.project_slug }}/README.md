@@ -14,9 +14,10 @@ This project uses:
 ### Setup
 
 - Run `uv sync` in host machine
-- Run `pre-commit install`
+- Run `uv run pre-commit install`
 - Run `docker compose up --watch` to launch the project in watch mode
 - Install Taskfile
    - task format
    - task lint
+   - task start
    - task test
