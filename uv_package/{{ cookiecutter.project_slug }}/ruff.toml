@@ -20,6 +20,9 @@ ignore = ["E501"]
 fixable = ["ALL"]
 unfixable = []
 
+[lint.isort]
+known-first-party = ["{{ cookiecutter.project_slug }}"]
+
 [format]
 quote-style = "double"
 indent-style = "space"
