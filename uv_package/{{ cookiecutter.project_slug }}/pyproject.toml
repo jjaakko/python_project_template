@@ -19,3 +19,7 @@ dev = [
     "pytest>=8.3.5",
     "ruff==0.11.4",
 ]
+
+[tool.uv]
+# Mitigate the risk of supply chain attacks.
+exclude-newer = "4 days"
