@@ -33,9 +33,6 @@ services:
       - type: bind
         source: ./uv.lock
         target: /app/uv.lock
-      - type: bind
-        source: figures
-        target: /app/figures
 
     stdin_open: true
     tty: true

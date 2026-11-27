@@ -1,8 +1,8 @@
-# See https://pre-commit.com for more information
+# Hooks are run with prek, see https://prek.j178.dev for more information
 # See https://pre-commit.com/hooks.html for more hooks
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v3.2.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
         args: [--markdown-linebreak-ext=md]
@@ -16,7 +16,7 @@ repos:
         name: formatter
         types: [python]
         exclude: ^tmp/
-        entry: uvx ruff format --verbose
+        entry: uv run ruff format --verbose
         language: system
         # always_run: true
 
@@ -24,13 +24,17 @@ repos:
         name: linter
         types: [python]
         exclude: ^tmp/
-        entry: uvx ruff check --fix --verbose
+        entry: uv run ruff check --fix --verbose
         language: system
         # always_run: true
 
       - id: pytest
         name: pytest
         pass_filenames: false
+{%- if cookiecutter.use_docker %}
         entry: docker exec {{ cookiecutter.project_slug }}-app uv run pytest tests --verbose
+{%- else %}
+        entry: uv run pytest tests --verbose
+{%- endif %}
         language: system
         # always_run: true

@@ -4,7 +4,8 @@
     "project_description": "A Python project using uv package manager",
     "author_name": "Your Name",
     "author_email": "your.email@example.com",
+    "min_python_version": "3.12",
     "python_version": "3.12",
-    "use_docker": "yes",
-    "use_github_actions": "yes"
+    "use_docker": true,
+    "use_github_actions": true
 }

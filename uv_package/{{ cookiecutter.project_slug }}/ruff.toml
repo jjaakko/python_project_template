@@ -2,8 +2,8 @@
 line-length = 88
 indent-width = 4
 
-# Assume Python {{ cookiecutter.python_version }}
-target-version = "py{{ cookiecutter.python_version.replace('.', '') }}"
+# Assume Python {{ cookiecutter.min_python_version }}
+target-version = "py{{ cookiecutter.min_python_version.replace('.', '') }}"
 
 [lint]
 # Rules:

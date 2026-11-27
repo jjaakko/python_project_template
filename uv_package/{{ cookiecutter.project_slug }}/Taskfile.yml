@@ -2,9 +2,6 @@
 
 version: "3"
 
-vars:
-  RUFF_VERSION: 0.11.4
-
 tasks:
   format:
     desc: formatting with ruff
@@ -17,13 +14,19 @@ tasks:
     dir: '{{ "{{" }} .USER_WORKING_DIR {{ "}}" }}'
     cmds:
       - uv run ruff check --fix --verbose
+{%- if cookiecutter.use_docker %}
 
   start:
     desc: start containers
     cmds:
-      - docker compose up --watch
+      - docker compose up
+{%- endif %}
 
   test:
     desc: run tests
     cmds:
+{%- if cookiecutter.use_docker %}
       - docker exec {{ cookiecutter.project_slug }}-app uv run pytest tests --verbose
+{%- else %}
+      - uv run pytest tests --verbose
+{%- endif %}
